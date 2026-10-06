@@ -118,8 +118,8 @@ static Key keys[] = {
     {KeyPress, MODKEY, XK_p, spawn, {.v = dmenucmd}},
     //spawn normal terminal
     {KeyPress, MODKEY, XK_Return, spawn, {.v = termcmd}},
-    //spawn terminal with same ssh instance if any
-    {KeyPress, MODKEY | ControlMask, XK_Return, spawnsshaware, {.v = termcmd}},
+    ////spawn terminal with same ssh instance if any
+    //{KeyPress, MODKEY | ControlMask, XK_Return, spawnsshaware, {.v = termcmd}},
 
     {KeyPress, MODKEY, XK_n, spawn, {.v = browsercmd}},
     {KeyPress, MODKEY, XK_w, spawn, {.v = wechatopencmd}},

@@ -29,7 +29,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include <proc/readproc.h>
+//#include <proc/readproc.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -245,7 +245,7 @@ static void focusstack(const Arg *arg);
 static Atom getatomprop(Client *c, Atom prop);
 static int getrootptr(int *x, int *y);
 static long getstate(Window w);
-static int getprocinfo(pid_t pid, proc_t *procinfo);
+//static int getprocinfo(pid_t pid, proc_t *procinfo);
 static unsigned int getsystraywidth();
 static int gettextprop(Window w, Atom atom, char *text, unsigned int size);
 static void grabbuttons(Client *c, int focused);
@@ -1197,18 +1197,18 @@ long getstate(Window w)
 	return result;
 }
 
-int
-getprocinfo(pid_t pid, proc_t *procinfo)
-{
-	int res = 1;
-	if(!procinfo)
-		return 0;
-	PROCTAB *pt_ptr = openproc(PROC_FILLARG | PROC_EDITCMDLCVT | PROC_FILLSTATUS | PROC_PID, &pid);
-	if(readproc(pt_ptr, procinfo))
-		res = 0;
-	closeproc(pt_ptr);
-	return res;
-}
+//int
+//getprocinfo(pid_t pid, proc_t *procinfo)
+//{
+//	int res = 1;
+//	if(!procinfo)
+//		return 0;
+//	PROCTAB *pt_ptr = openproc(PROC_FILLARG | PROC_EDITCMDLCVT | PROC_FILLSTATUS | PROC_PID, &pid);
+//	if(readproc(pt_ptr, procinfo))
+//		res = 0;
+//	closeproc(pt_ptr);
+//	return res;
+//}
 
 
 unsigned int getsystraywidth()
@@ -2355,23 +2355,23 @@ void sigchld(int unused)
 	while (0 < waitpid(-1, NULL, WNOHANG))
 		;
 }
-void
-spawnsshaware(const Arg *arg)
-{
-	if(selmon->sel) {
-		char* sshcmdline = checksshsession(selmon->sel->pid);
-		if(sshcmdline){
-			const char* sshcmd[] = {"st", "-e", "/bin/bash", "-c", sshcmdline, NULL};
-			Arg a = {.v=sshcmd};
-			spawn(&a);
-			free(sshcmdline);
-		}else{
-			spawn(arg);
-		}
-	}else{
-		spawn(arg);
-	}
-}
+//void
+//spawnsshaware(const Arg *arg)
+//{
+//	if(selmon->sel) {
+//		char* sshcmdline = checksshsession(selmon->sel->pid);
+//		if(sshcmdline){
+//			const char* sshcmd[] = {"st", "-e", "/bin/bash", "-c", sshcmdline, NULL};
+//			Arg a = {.v=sshcmd};
+//			spawn(&a);
+//			free(sshcmdline);
+//		}else{
+//			spawn(arg);
+//		}
+//	}else{
+//		spawn(arg);
+//	}
+//}
 
 int
 strtopid(char *s, pid_t *pid)
@@ -2809,61 +2809,61 @@ int updategeom(void)
 	return dirty;
 }
 
-int
-checkparents(pid_t pid, pid_t target)
-{
-	proc_t *pinf = calloc(1, sizeof(proc_t));
-	pid_t current = pid;
+//int
+//checkparents(pid_t pid, pid_t target)
+//{
+//	proc_t *pinf = calloc(1, sizeof(proc_t));
+//	pid_t current = pid;
+//
+//	while(current!=(pid_t)0 && current!=(pid_t)1 && current!=target){
+//		getprocinfo(current, pinf);
+//		current = pinf->ppid;
+//	}
+//	freeproc(pinf);
+//	if(current==target)
+//		return 1;
+//	return 0;
+//}
 
-	while(current!=(pid_t)0 && current!=(pid_t)1 && current!=target){
-		getprocinfo(current, pinf);
-		current = pinf->ppid;
-	}
-	freeproc(pinf);
-	if(current==target)
-		return 1;
-	return 0;
-}
-
-char*
-checksshsession(pid_t process)
-{
-	struct dirent *dp;
-	DIR *dfd;
-	const char *dir = "/proc";
-	char filename_qfd[100] ;
-	pid_t pid;
-	proc_t* process_info = calloc(1, sizeof(proc_t));
-	struct stat stbuf;
-	char* res = 0;
-
-	if ((dfd = opendir(dir)) == NULL) {
-		fprintf(stderr, "Can't open %s\n", dir);
-		freeproc(process_info);
-		return 0;
-	}
-
-	while ((dp = readdir(dfd)) != NULL && res == 0) {
-		sprintf( filename_qfd , "%s/%s",dir,dp->d_name);
-		if(stat(filename_qfd,&stbuf ) == -1) {
-			fprintf(stderr, "Unable to stat file: %s\n",filename_qfd);
-			continue;
-		}
-		if (((stbuf.st_mode & S_IFMT) == S_IFDIR) && strtopid(dp->d_name, &pid)) {
-			getprocinfo(pid, process_info);
-			if(!process_info->cmdline)
-				continue;
-			char* cmdline = *process_info->cmdline;
-			if(strncmp("ssh ", cmdline, 4) == 0 && checkparents(pid, process)){
-				res = calloc(strlen(cmdline)+1, sizeof(char));
-				strcpy(res, cmdline);
-			}
-		}
-	}
-	freeproc(process_info);
-	free(dfd);
-	return res;
-}
+//char*
+//checksshsession(pid_t process)
+//{
+//	struct dirent *dp;
+//	DIR *dfd;
+//	const char *dir = "/proc";
+//	char filename_qfd[100] ;
+//	pid_t pid;
+//	proc_t* process_info = calloc(1, sizeof(proc_t));
+//	struct stat stbuf;
+//	char* res = 0;
+//
+//	if ((dfd = opendir(dir)) == NULL) {
+//		fprintf(stderr, "Can't open %s\n", dir);
+//		freeproc(process_info);
+//		return 0;
+//	}
+//
+//	while ((dp = readdir(dfd)) != NULL && res == 0) {
+//		sprintf( filename_qfd , "%s/%s",dir,dp->d_name);
+//		if(stat(filename_qfd,&stbuf ) == -1) {
+//			fprintf(stderr, "Unable to stat file: %s\n",filename_qfd);
+//			continue;
+//		}
+//		if (((stbuf.st_mode & S_IFMT) == S_IFDIR) && strtopid(dp->d_name, &pid)) {
+//			getprocinfo(pid, process_info);
+//			if(!process_info->cmdline)
+//				continue;
+//			char* cmdline = *process_info->cmdline;
+//			if(strncmp("ssh ", cmdline, 4) == 0 && checkparents(pid, process)){
+//				res = calloc(strlen(cmdline)+1, sizeof(char));
+//				strcpy(res, cmdline);
+//			}
+//		}
+//	}
+//	freeproc(process_info);
+//	free(dfd);
+//	return res;
+//}
 
 
 void
