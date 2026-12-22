@@ -92,7 +92,7 @@ static char dmenumon[2] =
 static const char *dmenucmd[] = {
     "dmenu_run", "-m",	    dmenumon, "-fn",	dmenufont, "-nb",     col_gray1,
     "-nf",	 col_gray3, "-sb",    col_cyan, "-sf",	   col_gray4, NULL};
-static const char *termcmd[] = {"/home/haiyang/.scripts/alacritty-spawn-cwd.sh", NULL};
+static const char *termcmd[] = {"/home/z004z93m/.scripts/alacritty-spawn-cwd.sh", NULL};
 //static const char *termcmd[] = {"stWow", NULL};
 static const char *wechatopencmd[] = {"wechat", NULL};
 static const char *qqopencmd[] = {"qqopen", NULL};
